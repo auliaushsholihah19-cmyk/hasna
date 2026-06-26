@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hasna! 🥳✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFDEE9 0%, #BFFFDF 100%);
+            background-attachment: fixed;
+        }
+        .pastel-bg {
+            background: linear-gradient(135deg, #FFDEE9 0%, #FFF9A6 100%);
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .balloon {
+            transition: all 0.3s ease;
+        }
+        .balloon:active {
+            transform: scale(0.8);
+        }
+        .masonry-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8 selection:bg-pink-200">
+
+    <audio id="hbd-music" src="Taylor Swift - The Best Day _ Lirik Terjemahan [RttcOOVfyPs].mp3" loop></audio>
+
+    <button id="music-toggle" onclick="toggleMusic()" class="hidden fixed bottom-6 right-6 bg-pink-400 text-white w-14 h-14 rounded-full shadow-lg shadow-pink-300/50 flex items-center justify-center text-2xl z-50 transition hover:scale-110">
+        <i class="fa-solid fa-music"></i>
+    </button>
+
+    <div id="game-container" class="w-full max-w-md bg-white/90 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-xl border-4 border-pink-300 text-center z-50 transition-all duration-500">
+        
+        <div class="w-24 h-24 mx-auto mb-4 bg-yellow-100 rounded-full flex items-center justify-center border-2 border-pink-400 floating">
+            <span class="text-5xl">👑</span>
+        </div>
+
+        <div id="phase1" class="space-y-4">
+            <span class="bg-yellow-200 text-yellow-800 text-xs font-bold px-2.5 py-1 rounded-full">Teka-teki 1/3 🧩</span>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Siapakah Aku? 🤔</h2>
+            <p class="text-sm md:text-base text-gray-600 bg-pink-50 p-3 rounded-xl border border-pink-200">
+                "Aku berjalan terus tanpa kaki, tidak bisa diulang atau diputar kembali, tapi selalu setia menemani Hasna tumbuh sampai berumur 20 tahun ini. Apakah aku?"
+            </p>
+            <div class="grid grid-cols-1 gap-2 md:gap-3 pt-2">
+                <button onclick="wrongAnswer(this)" class="w-full py-2.5 bg-gray-100 hover:bg-pink-100 text-gray-700 rounded-xl font-medium border border-gray-200 transition">A. Kenangan Masa Lalu 🍂</button>
+                <button onclick="nextPhase(2)" class="w-full py-2.5 bg-gray-100 hover:bg-yellow-200 text-gray-700 rounded-xl font-medium border border-gray-200 transition">B. Waktu & Jam ⏳</button>
+                <button onclick="wrongAnswer(this)" class="w-full py-2.5 bg-gray-100 hover:bg-pink-100 text-gray-700 rounded-xl font-medium border border-gray-200 transition">C. Kereta Api Malam 🚂</button>
+            </div>
+            <p id="p1-error" class="text-xs text-red-500 hidden font-semibold">Ups! Coba pikirkan lagi pelan-pelan yaaa~ 🤭</p>
+        </div>
+
+        <div id="phase2" class="hidden space-y-4">
+            <span class="bg-pink-200 text-pink-800 text-xs font-bold px-2.5 py-1 rounded-full">Ketangkasan 2/3 🎈</span>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Pecahkan Balonnya! ✨</h2>
+            <p class="text-sm md:text-base text-gray-600">Ketuk 5 balon pastel di bawah ini untuk meletuskannya dan membuka jalan!</p>
+            <div class="flex justify-center gap-3 md:gap-4 py-4 flex-wrap max-w-[280px] mx-auto">
+                <button onclick="popBalloon(this)" class="balloon text-4xl md:text-5xl p-2 bg-pink-100 rounded-full shadow hover:bg-pink-200">🎈</button>
+                <button onclick="popBalloon(this)" class="balloon text-4xl md:text-5xl p-2 bg-yellow-100 rounded-full shadow hover:bg-yellow-200">🎈</button>
+                <button onclick="popBalloon(this)" class="balloon text-4xl md:text-5xl p-2 bg-pink-100 rounded-full shadow hover:bg-pink-200">🎈</button>
+                <button onclick="popBalloon(this)" class="balloon text-4xl md:text-5xl p-2 bg-yellow-100 rounded-full shadow hover:bg-yellow-200">🎈</button>
+                <button onclick="popBalloon(this)" class="balloon text-4xl md:text-5xl p-2 bg-pink-100 rounded-full shadow hover:bg-pink-200">🎈</button>
+            </div>
+            <p class="text-xs md:text-sm text-gray-400 font-medium">Tersisa: <span id="balloon-count" class="font-bold text-pink-500 text-lg">5</span> balon lagi</p>
+        </div>
+
+        <div id="phase3" class="hidden space-y-4">
+            <span class="bg-purple-200 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-full">Kunci Terakhir 3/3 🔑</span>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Masukkan Angka Keramat 🔒</h2>
+            <p class="text-sm md:text-base text-gray-600">Berapakah angka usia baru yang dimasuki Hasna hari ini? Masukkan angkanya untuk membuka kejutan!</p>
+            <div class="py-2">
+                <input type="number" id="age-input" placeholder="Tulis angkanya di sini..." class="w-full px-4 py-3 border-2 border-pink-300 rounded-xl text-center focus:outline-none focus:border-yellow-400 font-bold text-lg md:text-xl">
+            </div>
+            <button onclick="checkSecretCode()" class="w-full py-3 md:py-4 bg-gradient-to-r from-pink-400 to-yellow-400 text-white text-lg font-bold rounded-xl shadow-md hover:opacity-90 transition">Buka Lemari Kejutan! 🚪✨</button>
+            <p id="p3-error" class="text-xs md:text-sm text-red-500 hidden font-semibold">Masa umur Hasna segitu sih? Coba cek lagi kado/ucapannya! 😜</p>
+        </div>
+    </div>
+
+
+    <div id="main-content" class="hidden w-full max-w-4xl space-y-8 my-6 px-2">
+        
+        <div class="pastel-bg rounded-3xl p-8 md:p-12 text-center shadow-xl border-4 border-white relative overflow-hidden">
+            <div class="absolute -top-6 -left-6 w-24 h-24 bg-pink-300/40 rounded-full blur-xl"></div>
+            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-yellow-300/40 rounded-full blur-xl"></div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-pink-600 mb-3 drop-shadow-sm">Happy 20th Birthday!<br>Hasna ✨💖</h1>
+            <p class="text-yellow-700 font-semibold text-base md:text-lg tracking-wide bg-white/50 inline-block px-4 py-1 rounded-full">BARAKALLAH FI UMRIK 🥳🎉✨</p>
+            
+            <div class="my-8 flex justify-center">
+                <div class="relative">
+                    <div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white flex items-center justify-center text-6xl md:text-7xl">
+                        👩🏻‍
+                    </div>
+                    <span class="absolute bottom-0 right-0 text-4xl floating drop-shadow-md">🎂</span>
+                </div>
+            </div>
+            <p class="text-sm text-pink-600 font-medium italic">Lagu The Best Day - Taylor Swift sedang diputar untukmu 🎶✨</p>
+        </div>
+
+        <div class="space-y-6 md:space-y-8 w-full max-w-3xl mx-auto">
+            <div class="text-center">
+                <h2 class="text-xl md:text-2xl font-bold text-pink-700 bg-white/70 backdrop-blur py-2 px-6 md:px-8 rounded-full inline-block mx-auto shadow-sm border border-pink-100">
+                    📸 Sepotong Cerita & Doa Baik Untukmu ✨
+                </h2>
+            </div>
+
+            <div class="masonry-grid">
+                
+                <div class="bg-white rounded-2xl p-4 shadow-lg border-2 border-pink-100 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl h-fit">
+                    <img src="WhatsApp Image 2026-06-26 at 23.22.56 (1).jpeg" alt="Hasna 1" class="w-full h-auto object-cover rounded-xl shadow-inner mb-3">
+                    <div class="p-3 bg-yellow-50/70 border-l-4 border-yellow-400 rounded-r-xl h-full">
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed font-medium italic">
+                            "Di depan sana kamu tidak akan pernah tahu seperti apa, semoga kamu selalu diberi ruang ikhlas dan rasa syukur yang lapang agar tenang selalu menghampiri dirimu." 🤍✨
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-lg border-2 border-pink-100 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl h-fit">
+                    <img src="WhatsApp Image 2026-06-26 at 23.22.55 (2).jpeg" alt="Hasna 2" class="w-full h-auto object-cover rounded-xl shadow-inner mb-3">
+                    <div class="p-3 bg-pink-50/70 border-l-4 border-pink-400 rounded-r-xl h-full">
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed font-medium italic">
+                            "Mungkin hidup terlalu banyak memberimu luka yang selalu mampu kamu hadapi, semoga tahun-tahun selanjutnya luka itu luruh satu persatu diganti bahagia berlipat untukmu." 🌸🩹
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-lg border-2 border-pink-100 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl h-fit">
+                    <img src="WhatsApp Image 2026-06-26 at 23.22.55 (1).jpeg" alt="Hasna 3" class="w-full h-auto object-cover rounded-xl shadow-inner mb-3">
+                    <div class="p-3 bg-yellow-50/70 border-l-4 border-yellow-400 rounded-r-xl h-full">
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed font-medium italic">
+                            "Diantara banyaknya sedih bahkan sempit yang menghampirimu, semoga kamu selalu diberi alasan-alasan kecil yang mampu membangkitkan semangatmu untuk terus memperjuangkan mimpi baikmu." 🌟💪🏻
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-lg border-2 border-pink-100 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl h-fit">
+                    <img src="WhatsApp Image 2026-06-26 at 23.22.55.jpeg" alt="Hasna 4" class="w-full h-auto object-cover rounded-xl shadow-inner mb-3">
+                    <div class="p-3 bg-pink-50/70 border-l-4 border-pink-400 rounded-r-xl h-full">
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed font-medium italic">
+                            "Segala lelah, sakit, yang selalu mampu kamu hadapi. Semoga kamu selalu berterimakasih kepada dirimu yang hebat itu." 🫂🧸
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-4 shadow-lg border-2 border-pink-100 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl h-fit md:col-span-2 md:w-3/4 md:mx-auto">
+                    <img src="WhatsApp Image 2026-06-26 at 23.22.51.jpeg" alt="Hasna 5" class="w-full h-auto md:h-96 object-cover rounded-xl shadow-inner mb-3">
+                    <div class="p-3 md:p-4 bg-yellow-50/70 border-l-4 border-yellow-400 rounded-r-xl h-full">
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed font-medium italic">
+                            "Di hari-hari sebelumnya, sekarang dan selanjutnya ku doakan selalu. Semoga Tuhan selalu menjagamu, semoga Tuhan selalu menuntunmu, semoga Tuhan selalu memberi izin semesta memihak hidupmu. Semoga hidupmu berteman dengan perasaan lapang untuk apapun yang belum diberi untukmu." 🤲🏻🍀
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl p-6 md:p-10 shadow-xl border-4 border-yellow-200 relative">
+            <span class="absolute -top-5 left-6 md:left-8 text-4xl bg-pink-100 rounded-full px-3 py-1 shadow-md border border-pink-300 floating">💌</span>
+            <h3 class="text-xl md:text-2xl font-bold text-pink-600 mb-4 mt-2 border-b-2 border-pink-100 pb-2">Pesan Hangat Khusus Buat Naa... 🥰</h3>
+            
+            <div class="text-base md:text-lg text-gray-700 space-y-4 leading-relaxed font-medium whitespace-pre-line text-justify md:px-2">
+                halooo... apa kabar nichh😋 aku harap kamu selalu baik-baik ajaa dimanapun dan kapanpun yaa😌
+
+                btw barakallah fi umrik🥳🥳🥳😘 selamat memasuki angka 20😋 maaf yaa telatt, sibuk hikss🤧 tapi gapapa aku kirimnya masih di tanggal 26 kok 👉🏻👈🏻.
+
+                doa dri aku, di umur kamu yang menginjak angka 20 ini, semogaa hidup kamu selalu dalam keberkahan dan lindungan Allah SWT. sehat selalu, bahagia selalu, capaii terus tujuan hidup kamu yg sudah kamu rancang dengan sebaik mungkin itu yaa.
+
+                terimakasih masih bertahan sejauh ini, terimakasih selalu adaa jiwanya walaupun raganya jauhh☹️, pokoknya terimakasih udah mau kenal sama aku mau berteman selama ini sama akuu, selalu percaya sama aku, pliss jangan asingg yaa🥺☹️. dan jangan lupa terimakasih kediri sendiri yaaa kamu udh kuat banget bisa sampe saat ini. 
+
+                maaf yaa aku belum jd teman terbaik kamu, belum bisa bantu kamu, pokok aku sangat amat minta maaf jika aku pernah bikin kamu sakit hatii dri dulu sampai sekarang yaa naa🙇🏼‍♀️🥺🤧🫤
+
+                hehehe udahh ah alay ini ternyata pas di baca ulang🤣, ga jelas lagii ga ada estetik esetetiknyaa😂. pokoknya bahagia selalu yaa kalo lagi sedih telp aku ajaa oke kapanpun🙌🏻
+                 
+                see youu, aku selalu bangga sama kamuu🫶🏻🥰
+            </div>
+        </div>
+
+        <div class="pastel-bg rounded-3xl p-6 md:p-10 shadow-xl text-center border-4 border-pink-300 space-y-4 max-w-2xl mx-auto relative">
+            <h4 class="font-bold text-pink-700 text-xl md:text-2xl mb-2">My Favorite Human 💖✨</h4>
+            <div class="overflow-hidden rounded-2xl max-w-sm mx-auto shadow-xl border-4 border-white transform transition hover:scale-105 duration-300">
+                <img src="WhatsApp Image 2026-06-26 at 23.22.56.jpeg" alt="Hasna Manusia Baik" class="w-full h-auto object-cover">
+            </div>
+            <div class="bg-white/90 py-3 px-6 md:px-8 rounded-xl inline-block shadow-sm mt-4 backdrop-blur-sm border border-pink-100">
+                <h3 class="text-lg md:text-xl font-bold text-pink-600 tracking-wide">
+                    sehat dan bahagia selalu manusia baik ku🫶🏻
+                </h3>
+            </div>
+        </div>
+
+        <div class="text-center text-sm text-gray-500 font-semibold pb-10">
+            Dibuat dengan segenap rasa sayang & bangga ✨ | 2026 🎈
+        </div>
+
+    </div>
+
+    <script>
+        let poppedCount = 0;
+        const bgMusic = document.getElementById('hbd-music');
+        const musicToggleBtn = document.getElementById('music-toggle');
+        let isMusicPlaying = false;
+
+        function wrongAnswer(button) {
+            const errorTxt = document.getElementById('p1-error');
+            errorTxt.classList.remove('hidden');
+            button.classList.add('bg-red-100', 'border-red-300', 'text-red-600');
+            setTimeout(() => {
+                button.classList.remove('bg-red-100', 'border-red-300', 'text-red-600');
+            }, 1500);
+        }
+
+        function nextPhase(phaseNum) {
+            document.getElementById('phase1').classList.add('hidden');
+            document.getElementById('phase2').classList.remove('hidden');
+            playTone();
+        }
+
+        function popBalloon(element) {
+            element.style.visibility = 'hidden';
+            poppedCount++;
+            document.getElementById('balloon-count').innerText = 5 - poppedCount;
+            
+            if (poppedCount >= 5) {
+                setTimeout(() => {
+                    document.getElementById('phase2').classList.add('hidden');
+                    document.getElementById('phase3').classList.remove('hidden');
+                }, 400);
+            }
+        }
+
+        function checkSecretCode() {
+            const inputVal = document.getElementById('age-input').value;
+            const errorTxt = document.getElementById('p3-error');
+            
+            if (inputVal === "20") {
+                errorTxt.classList.add('hidden');
+                
+                // Menghilangkan Pop-up Game
+                document.getElementById('game-container').classList.add('scale-0', 'opacity-0');
+                
+                setTimeout(() => {
+                    document.getElementById('game-container').classList.add('hidden');
+                    
+                    // Memunculkan Website Utama
+                    const mainContent = document.getElementById('main-content');
+                    mainContent.classList.remove('hidden');
+                    
+                    // Memunculkan tombol musik dan memutar lagu The Best Day - Taylor Swift
+                    musicToggleBtn.classList.remove('hidden');
+                    playMusic();
+
+                }, 500);
+            } else {
+                errorTxt.classList.remove('hidden');
+            }
+        }
+
+        // Fungsi Audio Player
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }).catch((error) => {
+                console.log("Audio play deferred due to browser protection. Silakan klik tombol play manual.");
+                isMusicPlaying = false;
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            });
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                isMusicPlaying = true;
+            }
+        }
+
+        function playTone() {
+            try {
+                const context = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = context.createOscillator();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(523.25, context.currentTime); 
+                osc.connect(context.destination);
+                osc.start();
+                osc.stop(context.currentTime + 0.15);
+            } catch(e) {}
+        }
+    </script>
+</body>
+</html>
